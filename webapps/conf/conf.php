@@ -1,14 +1,17 @@
 <?php
-    if(strpos($_SERVER['REQUEST_URI'],"conf")){
+// SECURITY NOTICE: Real credentials must never be committed (public repo).
+// Set DB_HOSTNAME, DB_USERNAME, DB_PASSWORD, USERHYBRIDWEB, PASHYBRIDWEB in the
+// server environment. See webapps/conf/conf.example.php for a template.
+if(strpos($_SERVER['REQUEST_URI'],"conf")){
         exit(header("Location:../index.php"));
     }
     
-    $db_hostname    = "localhost";
-    $db_username    = "root";
-    $db_password    = "";
+    $db_hostname = getenv('DB_HOSTNAME') ?: ''; // SECURITY: set via environment variable, never commit real value
+    $db_username = getenv('DB_USERNAME') ?: ''; // SECURITY: set via environment variable, never commit real value
+    $db_password = getenv('DB_PASSWORD') ?: ''; // SECURITY: set via environment variable, never commit real value
     $db_name        = "sik";
-    define('USERHYBRIDWEB', 'yanghack');
-    define('PASHYBRIDWEB', 'sialselamanya');
+    define('USERHYBRIDWEB', getenv('USERHYBRIDWEB') ?: ''); // SECURITY: set via environment variable
+    define('PASHYBRIDWEB', getenv('PASHYBRIDWEB') ?: ''); // SECURITY: set via environment variable
 
     function host(){
         global $db_hostname;
