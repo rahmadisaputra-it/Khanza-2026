@@ -1,3 +1,16 @@
 /dist/
 build/
 /KhanzaHMSServiceSIRSYankes/dist/
+
+# SECURITY / runtime artifacts (critical fix)
+.env
+*.log
+hs_err_pid*.log
+webapps/conf/conf.php
+cache/*.iyem
+cache/*.dat
+cache/*.ssk
+sik.sql
+struktur.sql
+*.class
+*.jasper
